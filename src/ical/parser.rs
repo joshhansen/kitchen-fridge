@@ -150,7 +150,7 @@ fn parse_date_time(dt: &str) -> Result<DateTime<Utc>, chrono::format::ParseError
 fn parse_date_time_from_property(value: &Option<String>) -> Option<DateTime<Utc>> {
     value.as_ref().and_then(|s| {
         parse_date_time(s)
-            .inspect_err(|err| {
+            .inspect_err(|_err| {
                 log::warn!("Invalid timestamp: {}", s);
             })
             .ok()
