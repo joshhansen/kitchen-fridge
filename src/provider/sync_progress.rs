@@ -4,8 +4,10 @@ use std::fmt::{Display, Error, Formatter};
 
 /// An event that happens during a sync
 #[derive(Clone, Debug)]
+#[derive(Default)]
 pub enum SyncEvent {
     /// Sync has not started
+    #[default]
     NotStarted,
     /// Sync has just started but no calendar is handled yet
     Started,
@@ -37,11 +39,6 @@ impl Display for SyncEvent {
     }
 }
 
-impl Default for SyncEvent {
-    fn default() -> Self {
-        Self::NotStarted
-    }
-}
 
 /// See [`feedback_channel`]
 pub type FeedbackSender = tokio::sync::watch::Sender<SyncEvent>;

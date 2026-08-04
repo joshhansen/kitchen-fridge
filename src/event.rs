@@ -15,6 +15,12 @@ pub struct Event {
     sync_status: SyncStatus,
 }
 
+impl Default for Event {
+    fn default() -> Self {
+        Self::new()
+    }
+}
+
 impl Event {
     pub fn new() -> Self {
         unimplemented!();
