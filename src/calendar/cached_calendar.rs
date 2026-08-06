@@ -435,15 +435,18 @@ impl CompleteCalendar for CachedCalendar {
         self.get_item_by_url_mut_sync(url)
     }
 
-    async fn get_properties(&self) -> &HashMap<NamespacedName, Property> {
+    async fn get_properties<'a>(&'a self) -> &'a HashMap<NamespacedName, Property> {
         &self.properties
     }
 
-    async fn get_property_by_name(&self, name: &NamespacedName) -> Option<&Property> {
+    async fn get_property_by_name<'a>(&'a self, name: &NamespacedName) -> Option<&'a Property> {
         self.get_property_by_name_sync(name)
     }
 
-    async fn get_property_by_name_mut(&mut self, name: &NamespacedName) -> Option<&mut Property> {
+    async fn get_property_by_name_mut<'a>(
+        &'a mut self,
+        name: &NamespacedName,
+    ) -> Option<&'a mut Property> {
         self.get_property_by_name_mut_sync(name)
     }
 

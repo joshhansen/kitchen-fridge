@@ -171,11 +171,14 @@ pub trait CompleteCalendar: BaseCalendar {
     async fn get_item_by_url_mut<'a>(&'a mut self, url: &Url) -> Option<&'a mut Item>;
 
     /// Returns all known WebDAV properties of the calendar collection.
-    async fn get_properties(&self) -> &HashMap<NamespacedName, Property>;
+    async fn get_properties<'a>(&'a self) -> &'a HashMap<NamespacedName, Property>;
 
-    async fn get_property_by_name(&self, name: &NamespacedName) -> Option<&Property>;
+    async fn get_property_by_name<'a>(&'a self, name: &NamespacedName) -> Option<&'a Property>;
 
-    async fn get_property_by_name_mut(&mut self, name: &NamespacedName) -> Option<&mut Property>;
+    async fn get_property_by_name_mut<'a>(
+        &'a mut self,
+        name: &NamespacedName,
+    ) -> Option<&'a mut Property>;
 
     /// Adds a property; error if it already exists
     async fn add_property(&mut self, prop: Property) -> KFResult<()>;
